@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judiciary Case Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>⚖️ Judiciary Case Analyzer</h1>
+            <p class="subtitle">AI-Powered IPC Rule Analysis System</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <h2>Enter Case Details</h2>
+            <textarea 
+                id="caseInput" 
+                placeholder="Describe the case in detail including:
+- Parties involved (plaintiff and defendant)
+- Nature of the dispute
+- Key facts and circumstances
+- Date and location of incident
+- Any evidence or witnesses
+
+Example: A plaintiff claims that the defendant assaulted them on 15th March 2024 at their workplace, causing physical injuries. There were two witnesses present..."
+                rows="10"
+            ></textarea>
+            
+            <button id="analyzeBtn" class="analyze-btn">
+                <span class="btn-text">Analyze Case</span>
+                <span class="btn-loader" style="display: none;">
+                    <span class="loader"></span> Analyzing...
+                </span>
+            </button>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display: none;">
+            <h2>Analysis Results</h2>
+            
+            <!-- Plaintiff Side -->
+            <div class="result-card plaintiff-card">
+                <h3>📋 IPC Rules Supporting Plaintiff</h3>
+                <div id="plaintiffRules" class="rules-content">
+                    <!-- Plaintiff rules will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Defendant Side -->
+            <div class="result-card defendant-card">
+                <h3>📋 IPC Rules Supporting Defendant</h3>
+                <div id="defendantRules" class="rules-content">
+                    <!-- Defendant rules will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Conclusion -->
+            <div class="result-card conclusion-card">
+                <h3>⚖️ Legal Conclusion</h3>
+                <div id="conclusion" class="conclusion-content">
+                    <!-- Conclusion will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <div id="errorSection" class="error-section" style="display: none;">
+            <p id="errorMessage"></p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ Disclaimer: This is an AI-powered tool for educational purposes. Please consult qualified legal professionals for actual cases.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="prompts.js"></script>
+    <script src="api-handler.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
